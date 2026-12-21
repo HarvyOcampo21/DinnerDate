@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#24131B">
+  <meta name="robots" content="noindex, nofollow">
+  <title>A little something for you 💌</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <noscript><p class="notice">Please turn on JavaScript to open your letter 💌</p></noscript>
+
+  <div class="glow" aria-hidden="true"></div>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+
+  <button id="back" class="round back" type="button" aria-label="Go back" hidden>‹</button>
+  <button id="music" class="round music" type="button" aria-label="Play music" aria-pressed="false" hidden>♪</button>
+
+  <main id="app">
+    <!-- Scene 1 -->
+    <section class="scene welcome active" id="scene-welcome">
+      <p class="eyebrow" data-text="opening.welcomeSmall"></p>
+      <h1 data-text="opening.welcomeMessage" tabindex="-1"></h1>
+      <div class="envelope" id="envelope" aria-hidden="true">
+        <div class="env-back"></div>
+        <div class="env-letter"><span data-text="opening.letterGreeting"></span><i></i><i></i><i></i></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="seal">
+          <svg viewBox="0 0 32 29"><path d="M16 28S1 19.500 1 9.500C1 4.500 4.700 1 9 1c3 0 5.600 1.700 7 4.300C17.400 2.700 20 1 23 1c4.300 0 8 3.500 8 8.500C31 19.500 16 28 16 28Z"/></svg>
+        </div>
+      </div>
+      <button class="btn" id="open" type="button" data-text="opening.openButton"></button>
+    </section>
+
+    <!-- The letter -->
+    <section class="scene" id="scene-letter">
+      <article class="paper letter">
+        <h2 data-text="opening.letterGreeting" tabindex="-1"></h2>
+        <p class="multiline" data-text="opening.letterBody"></p>
+        <p class="sign"><span data-text="opening.letterSignOff"></span><br><span class="my-name"></span></p>
+      </article>
+      <button class="btn" type="button" data-go="memories" data-text="opening.letterButton"></button>
+    </section>
+
+    <!-- Scene 2 -->
+    <section class="scene" id="scene-memories">
+      <header>
+        <h2 data-text="memoryLane.heading" tabindex="-1"></h2>
+        <p class="lead" data-text="memoryLane.intro"></p>
+        <p class="since" id="since"></p>
+      </header>
+      <div class="progress" aria-hidden="true"><span id="progress-bar"></span><b id="progress-text"></b></div>
+      <ol class="scrapbook" id="scrapbook"></ol>
+      <button class="secret" type="button" aria-label="A secret note">✦</button>
+      <button class="btn" type="button" data-go="cards" data-text="memoryLane.continueButton"></button>
+    </section>
+
+    <!-- Scene 3 -->
+    <section class="scene" id="scene-cards">
+      <h2 data-text="loveCards.heading" tabindex="-1"></h2>
+      <div class="cards" id="cards"></div>
+      <div class="more" id="more" aria-live="polite">
+        <p class="lead" data-text="loveCards.finishedText"></p>
+        <button class="btn" type="button" data-go="dinner" data-text="loveCards.revealButton"></button>
+      </div>
+      <button class="secret" type="button" aria-label="A secret note">✦</button>
+    </section>
+
+    <!-- Scene 4 -->
+    <section class="scene" id="scene-dinner">
+      <article class="invite">
+        <p class="script" data-text="dinner.eyebrow"></p>
+        <h2 data-text="dinner.title" tabindex="-1"></h2>
+        <p class="lead" data-text="dinner.message"></p>
+        <div class="rule" aria-hidden="true">♥</div>
+        <ul class="details">
+          <li data-row="dinner.date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><small>Date</small><span data-text="dinner.date"></span></div></li>
+          <li data-row="dinner.time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>Time</small><span data-text="dinner.time"></span></div></li>
+          <li data-row="dinner.restaurantName"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><div><small>Location</small><span data-text="dinner.restaurantName"></span><em data-text="dinner.restaurantAddress"></em><a id="map" target="_blank" rel="noopener" hidden>Open in Google Maps</a></div></li>
+          <li data-row="dinner.dressCode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9 4 9-4v10l-9-4-9 4Z"/></svg><div><small>Dress code</small><span data-text="dinner.dressCode"></span></div></li>
+        </ul>
+        <div id="countdown" class="countdown" hidden></div>
+      </article>
+      <div class="candles" aria-hidden="true">
+        <div class="candle"><i></i></div><div class="candle tall"><i></i></div><div class="candle"><i></i></div>
+      </div>
+      <button class="btn" type="button" data-go="finale" data-text="dinner.nextButton"></button>
+      <button class="secret" type="button" aria-label="A secret note">✦</button>
+    </section>
+
+    <!-- Scene 5 -->
+    <section class="scene" id="scene-finale">
+      <div id="ask">
+        <div class="big-heart" aria-hidden="true">♥</div>
+        <h2 data-text="finale.question" tabindex="-1"></h2>
+        <div class="choices">
+          <button class="btn" id="yes" type="button" data-text="finale.yesButton"></button>
+          <button class="btn ghost" id="think" type="button" data-text="finale.thinkButton"></button>
+        </div>
+        <p class="script" id="playful" aria-live="polite"></p>
+      </div>
+      <div id="answer" hidden>
+        <div class="big-heart beat" aria-hidden="true">♥</div>
+        <h2 data-text="finale.acceptanceMessage" tabindex="-1"></h2>
+        <p class="lead" data-text="finale.celebrationMessage"></p>
+        <article class="paper letter">
+          <p class="multiline" data-text="finale.finalLetter"></p>
+          <p class="sign my-name"></p>
+        </article>
+        <div class="choices">
+          <button class="btn" id="send" type="button" data-text="finale.sendButton"></button>
+          <button class="btn ghost" id="replay" type="button" data-text="finale.replayButton"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="viewer" aria-label="Memory viewer">
+    <button class="round close" type="button" aria-label="Close">×</button>
+    <figure class="polaroid" id="viewer-card">
+      <div class="photo"><img alt=""></div>
+      <figcaption><h3></h3><time></time><p class="caption"></p><p class="story multiline"></p></figcaption>
+    </figure>
+    <nav>
+      <button class="round prev" type="button" aria-label="Previous memory">‹</button>
+      <span class="count" aria-live="polite"></span>
+      <button class="round next" type="button" aria-label="Next memory">›</button>
+    </nav>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <canvas id="burst" aria-hidden="true"></canvas>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

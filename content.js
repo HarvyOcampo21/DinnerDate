@@ -92,7 +92,7 @@ There is a question waiting at the end. 💕`,
     heading: "Little Things I Love About You",
     hint: "Tap to reveal ❤️",
     messages: [
-      "Your smile makes even ordinary days feel special.",
+      "Your smiles and clingy things makes even ordinary days feel special.",
       "You're my favorite person to make memories with.",
       "Life feels warmer with you beside me.",
       "Every moment with you is worth keeping.",

@@ -13,14 +13,13 @@
    ===================================================================== */
 
 window.CONTENT = {
-
   /* ---------- 1. PERSONAL INFORMATION ---------- */
   personal: {
-    myName: "Your Name",
+    myName: "Harvy",
     partnerName: "Sachika",
-    myNickname: "",                // signs your letters; if "", myName is used
-    partnerNickname: "my love",    // used by {nickname}
-    anniversaryDate: ""            // e.g. "14 February 2022"
+    myNickname: "Beb", // signs your letters; if "", myName is used
+    partnerNickname: "Beb", // used by {nickname}
+    anniversaryDate: "21 December 2012", // e.g. "14 February 2022"
   },
 
   /* ---------- 2. OPENING LOVE LETTER ---------- */
@@ -40,8 +39,8 @@ There is a question waiting at the end. 💕`,
     secretMessages: [
       "Psst... I still get butterflies. 🦋",
       "You found a secret. You're my favorite one. 💛",
-      "I'd choose you again, every single time."
-    ]
+      "I'd choose you again, every single time.",
+    ],
   },
 
   /* ---------- 3. MEMORY LANE ----------
@@ -50,38 +49,41 @@ There is a question waiting at the end. 💕`,
      To remove one: delete its whole { ... }, block.                        */
   memoryLane: {
     heading: "Our Memory Lane",
-    intro: "Before our next date, let's revisit some of my favorite memories of us.",
+    intro:
+      "Before our next date, let's revisit some of my favorite memories of us.",
     continueButton: "Continue Our Story →",
     memories: [
       {
         photo: "memory-01.jpg",
-        title: "Where It All Began",
-        date: "Date of this memory",
-        caption: "The day our story started.",
-        story: "Write what you remember: where you were, what they wore, what you were thinking."
+        title: "Our very first Travel",
+        date: "September 25, 2023",
+        caption: "Cebu 101",
+        story:
+          "First time experiencing first time experience with you, experiencing freedom every",
       },
       {
         photo: "memory-02.jpg",
         title: "One of My Favorite Days",
         date: "Date of this memory",
         caption: "Some moments just stay with you forever.",
-        story: "Why is this day still on your mind? Tell them here."
+        story: "Why is this day still on your mind? Tell them here.",
       },
       {
         photo: "memory-03.jpg",
         title: "Us Against the World",
         date: "Date of this memory",
         caption: "My favorite person, always.",
-        story: "A time you got through something together, or simply felt like a team."
+        story:
+          "A time you got through something together, or simply felt like a team.",
       },
       {
         photo: "memory-04.jpg",
         title: "More Than Just a Photo",
         date: "Date of this memory",
         caption: "Every picture holds a story I never want to forget.",
-        story: "The story behind the picture that only the two of you know."
-      }
-    ]
+        story: "The story behind the picture that only the two of you know.",
+      },
+    ],
   },
 
   /* ---------- 4. THINGS I LOVE ABOUT YOU ----------
@@ -93,10 +95,10 @@ There is a question waiting at the end. 💕`,
       "Your smile makes even ordinary days feel special.",
       "You're my favorite person to make memories with.",
       "Life feels warmer with you beside me.",
-      "Every moment with you is worth keeping."
+      "Every moment with you is worth keeping.",
     ],
     finishedText: "But there's one more thing...",
-    revealButton: "Reveal My Invitation 💖"
+    revealButton: "Reveal My Invitation 💖",
   },
 
   /* ---------- 5. DINNER INVITATION ---------- */
@@ -104,18 +106,19 @@ There is a question waiting at the end. 💕`,
     eyebrow: "You're Invited",
     title: "A Romantic Dinner for Two",
     message: "Let's make another beautiful memory together.",
-    date: "Monday, 21 December",            // e.g. "Saturday, 14 February"
-    time: "7:00 PM",            // e.g. "8:00 PM"
+    date: "Monday, 21 December", // e.g. "Saturday, 14 February"
+    time: "7:00 PM", // e.g. "8:00 PM"
     restaurantName: "Rowley's Steakhouse Restaurant",
-    restaurantAddress: "Level P3, Central Park Towers - Zaa'beel Second - DIFC - Dubai",
-    googleMapsLink: "https://maps.app.goo.gl/BGEhPquz5piCh4nm8",               // paste the "Share" link from Google Maps
-    dressCode: "Already saw your dress haha",          // "" hides it
+    restaurantAddress:
+      "Level P3, Central Park Towers - Zaa'beel Second - DIFC - Dubai",
+    googleMapsLink: "https://maps.app.goo.gl/BGEhPquz5piCh4nm8", // paste the "Share" link from Google Maps
+    dressCode: "Already saw your dress haha", // "" hides it
 
     /* Countdown: year-month-day T hour:minute (24-hour), then time zone.
        Example for 8 PM in Dubai:  "2027-02-14T20:00:00+04:00"
        Leave "" for no countdown.                                        */
     countdownDateTime: "2026-12-21T19:00:00+04:00",
-    nextButton: "One last question →"
+    nextButton: "One last question →",
   },
 
   /* ---------- 6. FINAL RESPONSE ---------- */
@@ -127,18 +130,19 @@ There is a question waiting at the end. 💕`,
     playfulResponses: [
       "Take your time, my love. 💕",
       "No rush. I'll be right here, being hopeful. 🥹",
-      "Think about the dessert while you decide. 🍰"
+      "Think about the dessert while you decide. 🍰",
     ],
     acceptanceMessage: "It's a date! ❤️",
-    celebrationMessage: "I can't wait to make another beautiful memory with you.",
+    celebrationMessage:
+      "I can't wait to make another beautiful memory with you.",
     finalLetter: `{partner}, thank you for saying yes, today and all the days before it.
 My favorite place is still wherever you are.`,
     // The site has no server, so this button lets your partner send you the answer.
     sendButton: "Message me on WhatsApp 💌",
     sendText: "Yes! It's a date ❤️",
-    whatsappNumber: "971525023052",   // with country code, digits only
-    openWhatsAppOnYes: true,          // opens WhatsApp by itself after "Yes"
-    replayButton: "Replay our story ↺"
+    whatsappNumber: "971525023052", // with country code, digits only
+    openWhatsAppOnYes: true, // opens WhatsApp by itself after "Yes"
+    replayButton: "Replay our story ↺",
   },
 
   /* ---------- 7. MUSIC ----------
@@ -146,6 +150,6 @@ My favorite place is still wherever you are.`,
   music: {
     enabled: true,
     fileName: "romantic-music.mp3",
-    volume: 0.3          // 0 = silent, 1 = full
-  }
+    volume: 0.3, // 0 = silent, 1 = full
+  },
 };
